@@ -1,0 +1,5 @@
+# Deny all direct access to files in this directory
+<Files "*">
+    Order Allow,Deny
+    Deny from all
+</Files>

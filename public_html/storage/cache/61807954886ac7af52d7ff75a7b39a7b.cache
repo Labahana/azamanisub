@@ -1,0 +1,1 @@
+a:2:{s:7:"expires";i:1781183272;s:5:"value";a:3:{s:16:"reseller_enabled";b:1;s:10:"rate_limit";i:60;s:13:"jwt_ttl_hours";i:24;}}

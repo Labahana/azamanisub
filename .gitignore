@@ -1,0 +1,52 @@
+﻿# Dependencies
+/vendor/
+/node_modules/
+/bower_components/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+credentials.json
+**/credentials.json
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+
+# PHP / Composer
+composer.phar
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs & cache
+*.log
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/framework/cache/*
+!/storage/framework/cache/.gitkeep
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitkeep
+/storage/framework/views/*
+!/storage/framework/views/.gitkeep
+/bootstrap/cache/*
+!/bootstrap/cache/.gitkeep
+/cache/
+/tmp/
+/temp/
+
+# Build / coverage
+/dist/
+/build/
+/coverage/
+.phpunit.cache/

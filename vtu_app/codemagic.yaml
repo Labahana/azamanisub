@@ -1,0 +1,100 @@
+# Codemagic — build & upload iOS without a Mac (azamanisub)
+#
+# Place this file in the Flutter project root when that folder is the Codemagic
+# "Application" root (recommended: connect azamanisub/vtu_app, or a dedicated repo).
+#
+# Setup (once):
+# 1. Apple Developer Program + App Store Connect app (bundle: com.azamanisub.vtuApp)
+# 2. Create App Store Connect API key (Users and Access → Integrations → App Store Connect API)
+#    Role: App Manager. Download .p8 (shown once).
+# 3. In Codemagic → Teams → Integrations → Developer Portal: add the API key
+#    (note the KEY NAME you give it — put it below under integrations.app_store_connect).
+# 4. Codemagic → Application → enable this workflow → Start new build
+#
+# Optional: set submit_to_app_store: true only after listing/privacy are complete.
+
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight (azamanisub)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    integrations:
+      # Must match the name you gave the API key in Codemagic Developer Portal integration
+      app_store_connect: azamanisub
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.azamanisub.vtuApp
+      vars:
+        APP_ID: com.azamanisub.vtuApp
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Set up code signing identities
+        script: |
+          xcode-project use-profiles
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Install CocoaPods dependencies
+        script: |
+          find . -name "Podfile" -execdir pod install \;
+      - name: Flutter build IPA
+        script: |
+          flutter build ipa --release \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - flutter_drive.log
+    publishing:
+      # Optional: add your email under recipients for build notifications
+      # email:
+      #   recipients:
+      #     - you@example.com
+      #   notify:
+      #     success: true
+      #     failure: true
+      app_store_connect:
+        auth: integration
+        # Upload to TestFlight only (safe default)
+        submit_to_testflight: true
+        # Set true later when screenshots/privacy/listing are ready:
+        submit_to_app_store: false
+
+  ios-app-store:
+    name: iOS → App Store review (azamanisub)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    integrations:
+      app_store_connect: azamanisub
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.azamanisub.vtuApp
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Set up code signing identities
+        script: |
+          xcode-project use-profiles
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Install CocoaPods dependencies
+        script: |
+          find . -name "Podfile" -execdir pod install \;
+      - name: Flutter build IPA
+        script: |
+          flutter build ipa --release \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: true
+        cancel_previous_submissions: true

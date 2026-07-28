@@ -1,0 +1,167 @@
+/**
+ * Shared Smile-style purchase UI (Smile, Alpha, Kirani).
+ */
+.isp-page {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 4px 32px;
+}
+
+.isp-page-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.isp-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    font-size: 28px;
+    line-height: 1;
+    color: #1a1a2e;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.isp-back:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.isp-page-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.isp-brand-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.isp-brand-icon img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.isp-brand--smile {
+    background: linear-gradient(145deg, #22c55e 0%, #16a34a 100%);
+    box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+}
+
+.isp-brand--alpha {
+    background: linear-gradient(145deg, #ec4899 0%, #be185d 100%);
+    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+}
+
+.isp-brand--kirani {
+    background: linear-gradient(145deg, #22d3ee 0%, #0891b2 100%);
+    box-shadow: 0 4px 14px rgba(34, 211, 238, 0.35);
+}
+
+.isp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.isp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.isp-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #7c3aed;
+    margin: 0;
+}
+
+.isp-control {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    color: #1a1a2e;
+    background: #fff;
+    border: 1.5px solid #c4b5fd;
+    border-radius: 10px;
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.isp-control:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+select.isp-control {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237c3aed' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+.isp-field-note {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.isp-pin-field {
+    margin-top: 4px;
+}
+
+.isp-proceed-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.isp-proceed-btn:hover:not(:disabled) {
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.45);
+    transform: translateY(-1px);
+}
+
+.isp-proceed-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 576px) {
+    .content-area {
+        padding: 16px;
+    }
+
+    .isp-page {
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,15 @@
+// Forces Aliyun/Huawei mirrors for Flutter plugin buildscripts that hardcode google()/mavenCentral().
+// Do NOT mutate settings.pluginManagement here — Flutter settings.gradle.kts owns that.
+
+def addMirrors = { RepositoryHandler repos ->
+    repos.maven { url 'https://maven.aliyun.com/repository/google' }
+    repos.maven { url 'https://maven.aliyun.com/repository/public' }
+    repos.maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+    repos.maven { url 'https://maven.aliyun.com/repository/central' }
+    repos.maven { url 'https://repo.huaweicloud.com/repository/maven' }
+}
+
+gradle.beforeProject { project ->
+    project.buildscript.repositories addMirrors
+    project.repositories addMirrors
+}

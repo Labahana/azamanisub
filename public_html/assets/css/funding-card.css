@@ -1,0 +1,351 @@
+.funding-details-card,
+.funding-wallet-card {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%);
+    border: 1px solid #d0daf0;
+}
+
+.funding-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.funding-icon {
+    font-size: 28px;
+    width: 44px;
+    height: 44px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+}
+
+.funding-card-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.funding-subtitle {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #6c757d;
+    line-height: 1.4;
+}
+
+.funding-badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.funding-badge--live {
+    background: #d4edda;
+    color: #155724;
+}
+
+.funding-badge--pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.funding-kyc__lead,
+.funding-kyc__note {
+    font-size: 13px;
+    color: #495057;
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.funding-kyc__note {
+    padding: 10px 12px;
+    background: #fff8e1;
+    border-radius: 8px;
+    border-left: 3px solid #ffc107;
+}
+
+.funding-kyc__type {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.funding-kyc__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1.5px solid #c5d0ea;
+    border-radius: 999px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.funding-kyc__pill input {
+    accent-color: var(--primary-color);
+}
+
+.funding-kyc__field {
+    margin-bottom: 12px;
+}
+
+.funding-kyc__label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #495057;
+}
+
+.funding-kyc__hint {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.funding-kyc__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: #495057;
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.funding-kyc__submit {
+    width: 100%;
+}
+
+.funding-bank-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.funding-tab {
+    padding: 6px 16px;
+    border: 1.5px solid var(--primary-color);
+    background: transparent;
+    color: var(--primary-color);
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.funding-tab:hover {
+    background: rgba(0, 123, 255, 0.08);
+}
+
+.funding-tab.active {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.funding-account {
+    background: #fff;
+    border-radius: 10px;
+    padding: 4px 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.funding-account.hidden {
+    display: none;
+}
+
+.funding-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.funding-row:last-child {
+    border-bottom: none;
+}
+
+.funding-row span {
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.funding-row strong {
+    font-size: 14px;
+    color: #1a1a2e;
+}
+
+.funding-copy-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.funding-copy-btn,
+.funding-copy-group .copy-btn {
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.funding-copy-btn:hover,
+.funding-copy-group .copy-btn:hover {
+    background: var(--primary-hover);
+}
+
+.funding-copy-btn.copied,
+.funding-copy-group .copy-btn.copied {
+    background: #28a745;
+}
+
+.funding-footnote {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.funding-state {
+    text-align: center;
+    padding: 18px 12px;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.funding-state__title {
+    margin: 0 0 6px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.funding-state__text,
+.funding-state__meta {
+    margin: 0;
+    font-size: 13px;
+    color: #6c757d;
+    line-height: 1.5;
+}
+
+.funding-state__meta {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.funding-state__link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.funding-state--pending {
+    border: 1px solid #ffeeba;
+    background: #fffdf5;
+}
+
+.funding-state--muted {
+    border: 1px dashed #ced4da;
+}
+
+.funding-state--error {
+    border: 1px solid #f5c6cb;
+    background: #fff5f5;
+}
+
+.wallet-page-grid {
+    align-items: start;
+}
+
+.wallet-balance-card {
+    text-align: center;
+}
+
+.wallet-balance-label {
+    margin: 0;
+    font-size: 13px;
+    color: #6c757d;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.wallet-balance-value {
+    margin: 10px 0 8px;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.wallet-identity-link {
+    font-size: 13px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.wallet-identity-link:hover {
+    text-decoration: underline;
+}
+
+.identity-card .profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.identity-card .profile-row:last-child {
+    border-bottom: none;
+}
+
+.identity-card .profile-row span:first-child {
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.identity-card .profile-row strong {
+    color: #1a1a2e;
+}
+
+.identity-status--ok {
+    color: #28a745 !important;
+}
+
+.identity-status--pending {
+    color: #e67e22 !important;
+}
+
+.identity-note {
+    margin: 16px 0 0;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.identity-card .uppercase {
+    text-transform: uppercase;
+}
+
+.identity-card .font-mono {
+    font-family: ui-monospace, monospace;
+    letter-spacing: 0.05em;
+}

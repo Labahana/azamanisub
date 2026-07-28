@@ -1,0 +1,42 @@
+# Codemagic without a Mac — azamanisub monorepo helper
+#
+# If you connect the PARENT folder as the Codemagic app (this `azamanisub` directory
+# or the whole vtu-smile-alpha repo), use this file as the workflow root OR set
+# working_directory in Codemagic UI to `vtu_app` / `azamanisub/vtu_app`.
+#
+# Recommended: create a Codemagic application whose repository root is
+# `azamanisub/vtu_app` so the nested `codemagic.yaml` is picked up automatically.
+
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight (azamanisub)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    working_directory: vtu_app
+    integrations:
+      app_store_connect: azamanisub
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.azamanisub.vtuApp
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Set up code signing identities
+        script: xcode-project use-profiles
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Install CocoaPods dependencies
+        script: find . -name "Podfile" -execdir pod install \;
+      - name: Flutter build IPA
+        script: |
+          flutter build ipa --release \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false

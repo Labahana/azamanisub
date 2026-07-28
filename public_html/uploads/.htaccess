@@ -1,0 +1,11 @@
+# Deny all direct access to files in this directory
+<Files "*">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Allow specific file types if needed, for example images
+#<FilesMatch "\.(jpg|jpeg|png|gif)$">
+#    Order Allow,Deny
+#    Allow from all
+#</FilesMatch>
